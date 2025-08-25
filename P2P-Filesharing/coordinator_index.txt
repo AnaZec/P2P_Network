@@ -1,0 +1,2 @@
+FILE guitar.mp3 20
+SEG 0 CRC 1450503727 PEERS peer1

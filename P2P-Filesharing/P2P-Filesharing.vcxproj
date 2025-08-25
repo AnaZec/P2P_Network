@@ -21,8 +21,8 @@
   <PropertyGroup Label="Globals">
     <VCProjectVersion>17.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
-    <ProjectGuid>{2254e5f3-716e-48c5-b5ee-b2a18c4b57f3}</ProjectGuid>
-    <RootNamespace>P2PNetwork</RootNamespace>
+    <ProjectGuid>{e5507c70-70a0-4e1b-bcd2-87ac7d81977b}</ProjectGuid>
+    <RootNamespace>P2PFilesharing</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
@@ -107,6 +107,7 @@
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>$(CoreLibraryDependencies);%(AdditionalDependencies);Ws2_32.lib</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -124,19 +125,15 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="coordinator_server.cpp" />
+    <ClCompile Include="Common.cpp" />
+    <ClCompile Include="Coordinator.cpp" />
     <ClCompile Include="main.cpp" />
-    <ClCompile Include="peer.cpp" />
-    <ClCompile Include="segment_manager.cpp" />
-    <ClCompile Include="socket_layer.cpp" />
+    <ClCompile Include="Peer.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="common_types.h" />
-    <ClInclude Include="config.h" />
-    <ClInclude Include="coordinator_server.h" />
-    <ClInclude Include="peer.h" />
-    <ClInclude Include="segment_manager.h" />
-    <ClInclude Include="socket_layer.h" />
+    <ClInclude Include="Coordinator.h" />
+    <ClInclude Include="Peer.h" />
+    <ClInclude Include="Common.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
